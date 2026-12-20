@@ -1,0 +1,11 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: ukraine-bank-statement-63e7f
+  version: 1.0.0
+  description: AI agent that accepts Ukrainian bank statements in multiple formats (DBF, CSV, XML, PDF, XLS, MT940), parses them with AI, and generates a standards-compliant MT940 output file for import into SAP F1564 Manage Bank Statements.
+
+assets:
+  - ref: ./assets/bank-statement-agent/asset.yaml
+  - ref: ./assets/bank-statement-workflow/asset.yaml

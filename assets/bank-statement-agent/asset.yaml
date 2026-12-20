@@ -1,0 +1,37 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: bank-statement-agent
+  description: AI agent that parses Ukrainian bank statements from any supported format (DBF, CSV, XML, PDF, XLS, MT940), scores transaction confidence, collects human confirmation for low-confidence records, and generates a standards-compliant MT940 file for import into SAP F1564.
+  version: 1.0.0
+
+provides:
+  apis:
+    - name: bank-statement-agent
+      kind: a2a
+      ordId: customer.build:apiResource:ukraine-bank-statement-63e7f.bank-statement-agent:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

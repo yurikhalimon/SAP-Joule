@@ -1,0 +1,19 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: bank-statement-workflow
+  type: n8nworkflow
+  description: Monitors a shared Google Drive folder, sends each bank statement file to the AI agent for processing, and saves the generated MT940 output back to Google Drive for import into SAP F1680.
+  version: 1.0.0
+
+sourceRoot: "."
+
+workflow:
+  id: bank-statement-workflow
+  file: bank-statement-workflow.n8n.json
+
+requires:
+  - name: bank-statement-agent
+    kind: agent
+    ordId: customer.build:agent:ukraine-bank-statement-63e7f.bank-statement-agent:v1

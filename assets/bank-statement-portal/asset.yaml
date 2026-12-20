@@ -1,0 +1,42 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: service
+
+metadata:
+  name: bank-statement-portal
+  description: Web portal that accepts Ukrainian bank statement files in any format (DBF, CSV, XML, PDF, XLS, MT940) and forwards them to the bank-statement-agent for AI processing and MT940 output generation.
+  version: 1.0.0
+
+container:
+  buildPath: .
+  port: 3000
+
+provides:
+  apis:
+    - name: bank-statement-portal
+      kind: rest
+      ordId: customer.build:apiResource:ukraine-bank-statement-63e7f.bank-statement-portal:v1
+
+requires:
+  - name: bank-statement-agent
+    kind: agent
+    ordId: customer.build:agent:ukraine-bank-statement-63e7f.bank-statement-agent:v1
+
+probes:
+  startup:
+    path: /health
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /health
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /health
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

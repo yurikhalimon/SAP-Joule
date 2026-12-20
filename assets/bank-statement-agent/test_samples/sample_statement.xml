@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BankStatement>
+  <AccountInfo>
+    <BankName>АТ УКРЕКСІМБАНК</BankName>
+    <MFO>322313</MFO>
+    <IBAN>UA753052990000026009026800483</IBAN>
+    <Currency>UAH</Currency>
+    <StatementDate>16.12.2026</StatementDate>
+    <OpeningBalance>95000.00</OpeningBalance>
+    <ClosingBalance>118250.75</ClosingBalance>
+  </AccountInfo>
+  <Transactions>
+    <Transaction>
+      <Date>16.12.2026</Date>
+      <Time>08:30:00</Time>
+      <Amount>25000.00</Amount>
+      <Type>CR</Type>
+      <Description>Надходження від ТОВ ГАММА за товар</Description>
+      <CounterpartyName>ТОВ ГАММА</CounterpartyName>
+      <CounterpartyIBAN>UA893052990000026001026800484</CounterpartyIBAN>
+      <CounterpartyEDRPOU>11223344</CounterpartyEDRPOU>
+      <Reference>INV-2026-0455</Reference>
+    </Transaction>
+    <Transaction>
+      <Date>16.12.2026</Date>
+      <Time>12:15:00</Time>
+      <Amount>1749.25</Amount>
+      <Type>DR</Type>
+      <Description>Оплата оренди офісу грудень 2026</Description>
+      <CounterpartyName>ФОП ПЕТРЕНКО В.М.</CounterpartyName>
+      <CounterpartyIBAN>UA213996220000026007233566001</CounterpartyIBAN>
+      <CounterpartyEDRPOU>2233445566</CounterpartyEDRPOU>
+      <Reference>RENT-DEC-2026</Reference>
+    </Transaction>
+  </Transactions>
+</BankStatement>
