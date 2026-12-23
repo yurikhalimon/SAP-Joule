@@ -31,6 +31,7 @@ from extract_transactions_tool import extract_transactions_tool
 from generate_mt940_tool import generate_mt940_tool
 from audit_log_tool import audit_log_tool
 from google_drive_tool import list_drive_files, download_drive_file
+from s4hana_import_tool import import_mt940_to_s4hana
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ class AgentExecutor(A2AAgentExecutor):
             audit_log_tool,
             list_drive_files,
             download_drive_file,
+            import_mt940_to_s4hana,
         ]
 
     async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:

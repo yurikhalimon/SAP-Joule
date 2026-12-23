@@ -111,7 +111,9 @@ This button checks the shared Google Drive folder for files. The user places the
    d. If ANY transaction has confidence_score < 85, show those records to the user and ask to confirm before continuing.
    e. Call generate_mt940_tool to produce the MT940 output.
    f. Write an audit log entry with audit_log_tool.
-   g. Return the MT940 content in a code block so the user can save it as a .mt940 file and import into SAP F1680.
+   g. Call generate_mt940_tool to produce the MT940 content.
+   h. Call import_mt940_to_s4hana with the MT940 content and the original filename (with .mt940 extension).
+   i. Report the result: if successful, tell the user the statement is now visible in F1680. If it fails, show the error and provide the MT940 content in a code block as a fallback so the user can import manually.
 4. Always end with the button again for the next batch:
 
 <action>Process Files</action>

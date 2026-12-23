@@ -16,6 +16,13 @@ provides:
 container:
   buildPath: .
   port: 5000
+  env:
+    - name: S4_BANK_STATEMENT_API_URL
+      value: "https://my419426-api.s4hana.cloud.sap/sap/bc/srt/scs_ext/sap/bankstatementpost_in"
+    - name: S4_API_USER
+      value: "API_UPLOAD_USER"
+    - name: S4_API_PASS
+      value: "Nx=uaD94S6z}8dx$%--Hx[J{]WFx+x\\LeJ%cj@F4"
 
 probes:
   startup:

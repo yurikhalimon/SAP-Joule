@@ -8,4 +8,3 @@ metadata:
 
 assets:
   - ref: ./assets/bank-statement-agent/asset.yaml
-  - ref: ./assets/bank-statement-workflow/asset.yaml
